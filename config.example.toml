@@ -1,0 +1,80 @@
+# da-mail-mcp example configuration.
+#
+# Copy to ~/.secrets/da-mail.toml (or point DA_MAIL_CONFIG at another path).
+# NEVER put passwords or Login Keys in this file: the loader refuses keys named
+# password / login_key / secret / token. Store them with:
+#   python damail.py add-account --address info@example.com
+#   python damail.py set-da-key  --server da1
+# They go to the OS keyring (Windows Credential Manager):
+#   mailbox passwords: service "da-mail-mcp",              user = the address (lowercase)
+#   DA Login Keys:     service "da-mail-mcp:directadmin",  user = the server name
+
+[settings]
+# state_dir = "~/.da-mail-mcp"                 # audit.log, send_history.json, attachments/
+# sandbox_dir = "~/.da-mail-mcp/attachments"   # where download_attachment writes
+# attachment_roots = ["~/.da-mail-mcp/outbox"] # only files under these may be attached
+send_per_minute = 5
+send_per_hour = 30
+send_per_day = 100
+max_recipients = 25
+max_attachment_mb = 25
+# false = Claude must create_draft first, then send_message(draft_uid=..., confirm=true)
+allow_direct_send = false
+# default_account = "shop-info"
+
+# ---------------------------------------------------------------- mailboxes
+# imap_host defaults to mail.<domain>; smtp_host defaults to imap_host.
+# smtp_port 465 = implicit TLS ("ssl"), 587 = "starttls".
+# If mail.<domain> has no valid certificate yet, use the server hostname
+# (e.g. da1.example.net) for imap_host/smtp_host instead of disabling TLS.
+
+[[accounts]]
+name = "shop-info"
+address = "info@example.com"
+display_name = "Example Shop"
+imap_host = "mail.example.com"
+imap_port = 993
+smtp_host = "mail.example.com"
+smtp_port = 465
+smtp_security = "ssl"
+username = "info@example.com"
+da_server = "da1"
+
+[[accounts]]
+name = "shop-orders"
+address = "orders@example.com"
+display_name = "Example Orders"
+smtp_port = 587
+smtp_security = "starttls"
+da_server = "da1"
+
+[[accounts]]
+name = "personal"
+address = "jane@example.org"
+display_name = "Jane Doe"
+# Use an environment variable instead of the keyring for this one:
+password_source = "env"
+password_env = "DAMAIL_PERSONAL_PASSWORD"
+
+[[accounts]]
+name = "company"
+address = "hello@example.net"
+display_name = "Example Co"
+# Folder names are auto-detected (SPECIAL-USE, then INBOX.Drafts / Drafts ...).
+# Override only if detection picks the wrong one:
+# drafts_folder = "INBOX.Drafts"
+# sent_folder = "INBOX.Sent"
+# save_sent = true
+
+# ---------------------------------------------------------------- DirectAdmin
+# One block per DA server. `domains` restricts which domains the tools may
+# touch on that server (leave it out to allow every domain of that user).
+# The Login Key is stored with: python damail.py set-da-key --server da1
+
+[da_servers.da1]
+url = "https://da1.example.net:2222"
+username = "exampleuser"
+domains = ["example.com"]
+# verify_tls = true
+# login_key_source = "env"
+# login_key_env = "DAMAIL_DA1_KEY"

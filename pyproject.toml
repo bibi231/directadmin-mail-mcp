@@ -1,0 +1,36 @@
+[project]
+name = "directadmin-mail-mcp"
+version = "0.1.0"
+description = "MCP server for DirectAdmin-hosted mailboxes (IMAP/SMTP) and DirectAdmin mail administration"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp==1.27.2",
+    "keyring==25.7.0",
+    "dnspython==2.8.0",
+    "httpx==0.28.1",
+    "anyio==4.16.0",
+    "pydantic==2.14.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.0.3",
+    "aiosmtpd==1.4.6",
+]
+
+[project.scripts]
+da-mail-mcp = "da_mail_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["da_mail_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    # emitted by pydantic-settings when mcp's FastMCP settings model is built; harmless
+    "ignore:Field 'lifespan' has an incomplete definition:UserWarning",
+]

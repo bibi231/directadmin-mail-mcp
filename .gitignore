@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+uv.lock.bak
+# never commit real configs or local state
+da-mail.toml
+*.local.toml
+.da-mail-mcp/
+*.tmp
+.env
+.env.*
+*.pem
+*.key
