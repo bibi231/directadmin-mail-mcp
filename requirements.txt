@@ -1,5 +1,5 @@
 # Runtime dependencies (pinned). Full transitive lock: requirements.lock
-mcp==1.27.2
+mcp==1.30.0
 keyring==25.7.0
 dnspython==2.8.0
 httpx==0.28.1

@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "MCP server for DirectAdmin-hosted mailboxes (IMAP/SMTP) and DirectAdmin mail administration"
 requires-python = ">=3.11"
 dependencies = [
-    "mcp==1.27.2",
+    "mcp==1.30.0",
     "keyring==25.7.0",
     "dnspython==2.8.0",
     "httpx==0.28.1",
