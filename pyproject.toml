@@ -6,7 +6,7 @@ requires-python = ">=3.11"
 dependencies = [
     "mcp==1.27.2",
     "keyring==25.7.0",
-    "dnspython==2.8.0",
+    "dnspython==2.9.2",
     "httpx==0.28.1",
     "anyio==4.16.0",
     "pydantic==2.14.2",
